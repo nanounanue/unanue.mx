@@ -106,8 +106,8 @@ nav.site a[aria-current="true"] { color: var(--gold); border-bottom: 1px solid v
 
 footer.site {
   border-top: 1px solid var(--hair); padding: 22px 56px; margin-top: 4rem;
-  display: flex; justify-content: center; align-items: baseline; gap: 18px;
-  font-family: var(--mono); font-size: 12.5px;
+  display: flex; justify-content: center; align-items: baseline; gap: 6px 18px;
+  flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px;
 }
 footer.site a { color: var(--faint); text-decoration: none; }
 footer.site a:hover { color: var(--gold); }
@@ -292,4 +292,11 @@ main { display: block; }
   .case-grid .label { padding-top: 18px; }
   .home h1 { font-size: 34px; }
   .section h1 { font-size: 30px; }
+}
+/* The footer row with its separators is about 410px wide; on a phone it
+   ran off both edges, cutting RSS off on the left where it cannot be
+   scrolled to. Narrow screens drop the separators so the links fit on
+   one line; the row wraps if they still do not. */
+@media (max-width: 480px) {
+  footer.site .sep { display: none; }
 }
